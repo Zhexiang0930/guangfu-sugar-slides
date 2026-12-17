@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光復糖廠：歲月熬成的甜</title>
+<meta name="claude:search" content="光復糖廠 VR 智慧互動導覽系統 SA&D 期末報告簡報 39 頁（模板石板風格）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+/* ===== 字型 ===== */
+@font-face{font-family:"Stardos Stencil";font-weight:700;src:url(fonts/stardos-stencil-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --bone:#E2DCC9;--black:#000;--ink:#0A0A0A;--paper:#F4EFE0;
+  --sienna:#A06A3C;--magenta:#C73B7A;--orange:#EE7A2E;--teal:#2D7E73;--blue:#3F73B7;--mustard:#D8A93B;--olive:#6F7A2E;
+  --muted:#4A4438;--hair:rgba(10,10,10,.35);
+  --disp:"Stardos Stencil","Noto Serif TC","Noto Serif CJK TC",serif;
+  --cjkd:"Noto Serif TC","Noto Serif CJK TC",serif;
+  --chrome:"Barlow Condensed","Noto Sans TC","Noto Sans CJK TC",sans-serif;
+  --body:"Noto Sans TC","Noto Sans CJK TC",sans-serif;
+  --stage-bg:#151515;--slide-bg:var(--bone);
+}
+.slide,.slide *{box-sizing:border-box}
+.slide{padding:136px 80px 96px;background:var(--bone);color:var(--ink);font-family:var(--body)}
+:where(.slide) :where(p,h1,h2,h3,ul){margin:0}
+
+/* ===== 頁首頁尾 ===== */
+.chrome-top{position:absolute;left:80px;right:80px;top:40px;height:48px;display:flex;align-items:center;justify-content:flex-end;z-index:5}
+.chnav{display:flex;align-items:center;gap:6px}
+.chnav a{display:flex;align-items:center;gap:10px;height:42px;padding:0 13px;border-radius:999px;text-decoration:none;color:rgba(10,10,10,.42);font-family:"Stardos Stencil",var(--cjkd);font-weight:700;font-size:24px;line-height:1;cursor:pointer}
+.chnav a span{font-family:var(--body);font-weight:700;font-size:21px}
+.chnav a.on{background:var(--ink);color:var(--bone)}
+.chnav a:not(.on) span{display:none}
+.chrome-foot{position:absolute;left:80px;right:80px;bottom:30px;display:flex;justify-content:space-between;align-items:baseline;font-family:var(--chrome);font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;z-index:5}
+.chrome-foot .pg{font-family:"Stardos Stencil",serif;font-weight:700;font-size:26px;letter-spacing:.02em}
+.slide.dark .chnav a{color:rgba(226,220,201,.45)}
+.slide.dark .chnav a.on{background:var(--bone);color:var(--ink)}
+.slide.dark .chrome-foot{color:var(--bone)}
+
+/* eyebrow → 頁首左側的章節名 */
+.eyebrow{position:absolute;left:80px;top:40px;height:48px;display:flex;align-items:center;gap:14px;font-family:var(--chrome);font-weight:800;font-size:26px;letter-spacing:.02em;color:var(--ink);z-index:6}
+.eyebrow::before{content:"";width:24px;height:24px;border-radius:7px;background:var(--orange);flex:none}
+
+/* ===== 標題與內文 ===== */
+.title{font-family:var(--disp);font-weight:900;font-size:76px;line-height:1.18;letter-spacing:0;margin:0 0 44px;color:var(--ink)}
+.lead{font-size:30px;font-weight:700;color:var(--muted);margin:-20px 0 36px}
+.note{font-size:26px;color:var(--muted);line-height:1.6;margin:36px 0 0}
+.note b{color:var(--ink);background:var(--mustard);padding:0 .2em;border-radius:6px;font-weight:700}
+.mt{margin-top:40px}
+
+/* ===== 封面 ===== */
+.cv-chrome{position:absolute;left:72px;right:72px;top:56px;display:flex;justify-content:space-between;font-family:"Barlow Condensed",var(--body);font-weight:800;font-size:24px;letter-spacing:.14em;text-transform:uppercase}
+.cv-pill{position:absolute;left:72px;top:150px;background:var(--ink);color:var(--bone);border-radius:999px;padding:10px 30px;font-weight:700;font-size:28px}
+.cv-t1{position:absolute;left:64px;top:232px;font-family:var(--cjkd);font-weight:900;font-size:216px;line-height:1.12}
+.cv-t2{position:absolute;left:72px;top:478px;font-family:var(--cjkd);font-weight:900;font-size:120px;line-height:1.15;color:var(--sienna)}
+.cv-sub{position:absolute;left:72px;top:672px;font-weight:700;font-size:40px}
+.cv-card{position:absolute;border-radius:26px;overflow:hidden}
+.cv-c1{left:1150px;top:130px;width:698px;height:440px;background:var(--orange)}
+.cv-c1 .lab{position:absolute;left:34px;top:26px;font-family:"Barlow Condensed";font-weight:800;font-size:28px;letter-spacing:.12em}
+.cv-c1 .big{position:absolute;right:36px;bottom:-40px;font-family:"Stardos Stencil";font-weight:700;font-size:330px;line-height:1}
+.cv-c2{left:1150px;top:590px;width:339px;height:210px;background:var(--teal);color:var(--bone)}
+.cv-c3{left:1509px;top:590px;width:339px;height:210px;background:var(--ink);color:var(--bone)}
+.cv-c2 .n,.cv-c3 .n{position:absolute;left:30px;top:6px;font-family:"Stardos Stencil";font-weight:700;font-size:140px;line-height:1.1}
+.cv-c2 .l,.cv-c3 .l{position:absolute;left:32px;bottom:22px;font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.12em}
+.cv-c3 .n{color:var(--orange)}
+.cv-team{position:absolute;left:72px;right:72px;top:840px;height:176px;background:var(--paper);border-radius:22px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 40px}
+.cv-team div{font-weight:700;font-size:36px;line-height:1.2;border-left:4px solid var(--magenta);padding-left:20px}
+.cv-team div:nth-child(2){border-color:var(--teal)}.cv-team div:nth-child(3){border-color:var(--orange)}.cv-team div:nth-child(4){border-color:var(--sienna)}.cv-team div:nth-child(5){border-color:var(--ink)}
+.cv-team small{display:block;font-family:"Barlow Condensed";font-weight:600;font-size:24px;letter-spacing:.08em;color:#5a5446;margin-bottom:4px}
+.slide.cover{padding:0}
+
+/* ===== 章節頁（黑底大號碼） ===== */
+.slide.dark{background:var(--black);color:var(--bone)}
+.slide.divider .div-num{position:absolute;left:52px;top:96px;font-family:"Stardos Stencil",var(--cjkd);font-weight:700;font-size:600px;line-height:.86;letter-spacing:-.02em;color:var(--orange)}
+.slide.divider .div-title{position:absolute;right:80px;bottom:200px;text-align:right;font-family:var(--cjkd);font-weight:900;font-size:124px;line-height:1.15;color:var(--bone)}
+.slide.divider .div-sub{position:absolute;right:80px;bottom:132px;text-align:right;font-family:var(--chrome);font-weight:700;font-size:32px;letter-spacing:.02em;color:rgba(226,220,201,.75)}
+.slide.divider.c-mag .div-num{color:var(--magenta)}
+.slide.divider.c-mus .div-num{color:var(--mustard)}
+.slide.divider.c-tea .div-num{color:#3FA394}
+.slide.divider .div-num.word{top:150px;font-size:250px;line-height:.9;color:var(--orange)}
+
+/* ===== 目錄（黑底） ===== */
+.toc{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:28px;row-gap:22px}
+.toc-item{display:flex;gap:28px;align-items:center;padding:22px 30px;border-radius:22px;background:#1b1b1b;border:0}
+.toc-item .toc-num{font-family:"Stardos Stencil",serif;font-size:76px;font-weight:700;line-height:.9;width:110px;flex:none;color:var(--orange)}
+.toc-item:nth-child(2) .toc-num,.toc-item:nth-child(6) .toc-num{color:var(--magenta)}
+.toc-item:nth-child(3) .toc-num,.toc-item:nth-child(7) .toc-num{color:var(--mustard)}
+.toc-item:nth-child(4) .toc-num,.toc-item:nth-child(8) .toc-num{color:#3FA394}
+.toc-item h3{font-family:var(--cjkd);font-size:38px;font-weight:900;margin:0 0 6px;color:var(--bone);line-height:1.25}
+.toc-item .toc-sub{font-size:22px;color:rgba(226,220,201,.72)}
+.slide#s-toc .title{color:var(--bone)}
+.slide#s-toc .eyebrow{color:var(--bone)}
+
+/* ===== 色塊卡片 ===== */
+.cards{display:grid;gap:26px}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+.cards.c3{grid-template-columns:repeat(3,1fr)}
+.cards.c5{grid-template-columns:repeat(5,1fr);gap:22px}
+.cards.c6{grid-template-columns:repeat(6,1fr)}
+.cards.c6 .card{grid-column:span 2}
+.cards.c6 .card.w3{grid-column:span 3}
+.card{border:0;border-radius:24px;padding:36px 38px;background:var(--paper);color:var(--ink)}
+.card h3{font-family:var(--disp);font-size:42px;font-weight:900;line-height:1.25;margin:0 0 16px;color:inherit}
+.card p{font-size:29px;line-height:1.6;color:inherit;margin:0}
+.card .tag{display:inline-block;font-family:var(--chrome);font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 14px;line-height:1.3;padding:4px 16px;border-radius:999px;background:var(--ink);color:var(--bone)}
+.cards.compact .card{padding:30px 36px}
+.cards.compact .card h3{font-size:38px}
+.cards.compact .card p{font-size:28px}
+.cards.tall .card{min-height:480px;display:flex;flex-direction:column}
+.cards.tall .card .push{margin-top:auto}
+.cards.tall .card .tag{align-self:flex-start}
+/* 填色：暖色配墨字、冷色配骨白字 */
+.f-orange{background:var(--orange)!important;color:var(--ink)!important}
+.f-mustard{background:var(--mustard)!important;color:var(--ink)!important}
+.f-sienna{background:var(--sienna)!important;color:var(--ink)!important}
+.f-magenta{background:var(--magenta)!important;color:var(--ink)!important}
+.f-teal{background:var(--teal)!important;color:var(--bone)!important}
+.f-blue{background:var(--blue)!important;color:var(--bone)!important}
+.f-black{background:var(--ink)!important;color:var(--bone)!important}
+.f-paper{background:var(--paper)!important;color:var(--ink)!important}
+.f-teal .tag,.f-blue .tag,.f-black .tag{background:var(--bone);color:var(--ink)}
+.card.dark{background:var(--ink);color:var(--bone)}
+.card.dark .tag{background:var(--orange);color:var(--ink)}
+.card.todo{background:transparent;border:3px dashed var(--hair)}
+
+/* ===== 列表列 ===== */
+.rows{display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:380px 1fr;column-gap:40px;align-items:center;padding:26px 36px;border-radius:22px;background:var(--paper);border:0}
+.row:last-child{border:0}
+.row h3{font-family:var(--disp);font-size:38px;font-weight:900;color:var(--ink);line-height:1.3}
+.row p{font-size:28px;color:var(--ink);line-height:1.6}
+.row:nth-child(1){box-shadow:inset 14px 0 0 var(--orange)}
+.row:nth-child(2){box-shadow:inset 14px 0 0 var(--teal)}
+.row:nth-child(3){box-shadow:inset 14px 0 0 var(--mustard)}
+.row:nth-child(4){box-shadow:inset 14px 0 0 var(--magenta)}
+
+/* ===== 系統方塊 ===== */
+.sys{background:var(--paper);border:0;border-radius:24px;overflow:hidden}
+.sys-head{background:var(--ink);padding:26px 34px}
+.sys-head h3{font-family:var(--disp);font-size:38px;font-weight:900;color:var(--bone);line-height:1.25}
+.sys-head .sub{font-family:var(--chrome);font-size:24px;font-weight:800;letter-spacing:.03em;color:rgba(226,220,201,.8);margin:8px 0 0}
+.sys.core .sys-head{background:var(--orange)}
+.sys.core .sys-head h3,.sys.core .sys-head .sub{color:var(--ink)}
+.sys ul{padding:28px 34px 34px 68px;font-size:29px;line-height:1.75;color:var(--ink)}
+.sys.small ul{font-size:24px;padding:24px 24px 28px 52px}
+.cards.tall .sys{min-height:520px}
+.sys-head.f-teal h3,.sys-head.f-teal .sub,.sys-head.f-blue h3,.sys-head.f-blue .sub{color:var(--bone)}
+.sys-head.f-orange h3,.sys-head.f-orange .sub,.sys-head.f-mustard h3,.sys-head.f-mustard .sub,.sys-head.f-sienna h3,.sys-head.f-sienna .sub,.sys-head.f-magenta h3,.sys-head.f-magenta .sub{color:var(--ink)}
+
+/* ===== 表格（矩陣） ===== */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:28px;background:var(--paper);border-radius:22px;overflow:hidden}
+.tbl th{background:var(--ink);color:var(--bone);font-family:var(--cjkd);font-weight:900;text-align:left;padding:18px 26px;font-size:28px}
+.tbl td{padding:20px 26px;border-bottom:1.5px solid var(--hair);color:var(--ink);line-height:1.5;vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td+td,.tbl th+th{border-left:1.5px solid var(--hair)}
+.tbl th+th{border-left-color:rgba(226,220,201,.25)}
+.tbl td.k{font-weight:700}
+.tbl td.hl{background:var(--mustard);font-weight:700}
+.tbl.tight td{padding:15px 26px}
+.tbl.xs{font-size:26px}
+.tbl.xs th{font-size:26px;padding:12px 22px}
+.tbl.xs td{padding:9px 22px;line-height:1.4}
+.tbl th.r,.tbl td.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl th.c,.tbl td.c{text-align:center}
+.tbl tr.tot td{font-weight:900;background:var(--orange)}
+.tbl td.neg{color:var(--magenta);font-weight:700}
+.tbl.cmp td.yes{font-weight:700}
+.tbl.riv{font-size:26px}
+.tbl.riv th{font-size:26px;padding:14px 16px;white-space:nowrap}
+.tbl.riv td{padding:11px 16px;line-height:1.35;vertical-align:middle}
+.tbl.riv td.k,.tbl.riv td:first-child,.tbl.riv td:nth-child(2){white-space:nowrap}
+.tbl.riv td.hl{background:var(--mustard)}
+.pill{display:inline-block;min-width:64px;padding:2px 18px;border-radius:999px;font-family:var(--chrome);font-weight:800;font-size:24px;line-height:1.5;text-align:center}
+.pill.yes{background:var(--teal);color:var(--bone)}
+.pill.part{background:var(--mustard);color:var(--ink)}
+.tbl td.hl .pill.yes{background:var(--ink);color:var(--bone)}
+.slide#s-rivals .note{margin-top:14px;font-size:24px}
+
+/* ===== 流程 ===== */
+.flow{display:flex;align-items:stretch;gap:16px}
+.flow .arrow,.arch .arrow{display:block;width:44px;height:40px;background:var(--ink)!important;align-self:center;flex:none;clip-path:polygon(0 32%,55% 32%,55% 0,100% 50%,55% 100%,55% 68%,0 68%)}
+.step{flex:1;border-radius:22px;padding:28px 26px;background:var(--paper);border:0}
+.step .t{font-family:var(--disp);font-size:46px;font-weight:900;margin:0 0 10px;line-height:1.15}
+.step .s{font-size:27px;line-height:1.5}
+.step .tag{display:inline-block;font-family:var(--chrome);font-size:22px;font-weight:800;padding:3px 14px;border-radius:999px;background:var(--ink);color:var(--bone);margin:0 0 12px}
+.step.start{background:var(--ink);color:var(--bone)}
+.step.end{background:var(--orange);color:var(--ink)}
+
+/* ===== 證據列 ===== */
+.ev{display:flex;flex-direction:column;gap:14px}
+.ev-row{display:grid;grid-template-columns:150px 330px 1fr;column-gap:30px;align-items:center;padding:20px 30px;border-radius:22px;background:var(--paper);border:0}
+.ev-row:last-child{border:0}
+.ev-row .d{font-family:"Stardos Stencil",var(--cjkd);font-size:34px;font-weight:700;color:var(--ink);background:var(--orange);border-radius:999px;text-align:center;padding:4px 0}
+.ev-row h3{font-family:var(--disp);font-size:30px;font-weight:900}
+.ev-row .w{font-size:27px;line-height:1.5}
+
+/* ===== 數字卡 ===== */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kstack{display:flex;flex-direction:column;gap:20px}
+.kpi{border-radius:22px;padding:22px 28px;background:var(--paper);border:0}
+.kpi .kl{font-family:var(--chrome);font-size:24px;font-weight:800;letter-spacing:.02em}
+.kpi .kv{font-family:var(--disp);font-size:64px;font-weight:900;line-height:1.12;margin:6px 0}
+.kpi .ks{font-size:23px;line-height:1.45}
+.kpi.dark{background:var(--ink);color:var(--bone)}
+.kpi.dark .kv{color:var(--orange)}
+.corebox{background:var(--mustard);border:0;border-radius:22px;padding:24px 36px;margin:0 0 36px;display:flex;align-items:center;gap:28px}
+.corebox .tag{flex:none;font-family:var(--chrome);font-size:26px;font-weight:800;padding-right:28px;border-right:2px solid var(--ink);margin:0}
+.corebox p{font-size:32px;font-weight:700;line-height:1.5}
+.split{display:grid;grid-template-columns:1.65fr 1fr;gap:36px;align-items:start}
+
+/* ===== 開門見山 ===== */
+.slide.ov{display:flex;flex-direction:column;justify-content:center;padding-top:120px}
+.pain{font-size:30px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+.hook{font-family:var(--disp);font-size:74px;font-weight:900;line-height:1.32;margin:0 0 44px}
+.hook b{font-weight:900;background:var(--orange);padding:0 .14em;border-radius:14px}
+.story{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.scene{border:0;border-radius:24px;padding:22px 28px 28px}
+.scene .n{font-family:"Stardos Stencil",serif;font-size:110px;font-weight:700;line-height:.95;margin:0 0 10px}
+.scene .s{font-size:28px;line-height:1.55}
+.keys{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+.keys .key{font-family:var(--chrome);font-size:26px;font-weight:800;color:var(--bone);background:var(--ink);padding:12px 28px;border-radius:999px}
+
+/* ===== 圖頁 ===== */
+.slide.fig{padding:0}
+.figtitle{position:absolute;left:80px;top:40px;height:48px;display:flex;align-items:center;gap:6px;font-family:var(--disp);font-size:40px;font-weight:900;line-height:1;z-index:6;white-space:nowrap}
+.figtitle .tag{font-family:var(--chrome);font-weight:800;font-size:26px;background:var(--ink);color:var(--bone);border-radius:999px;padding:6px 18px;margin-right:10px}
+.figwrap{position:absolute;left:80px;right:80px;top:110px;bottom:78px;background:#fff;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px 24px}
+.figimg{position:static;display:block;width:100%;height:100%;object-fit:contain;max-width:none;max-height:none}
+
+/* ===== 甘特圖 ===== */
+.slide.gt{padding:124px 80px 70px}
+.slide.gt .title{font-size:62px;margin-bottom:20px}
+.gw-head{display:grid;grid-template-columns:500px 1fr;column-gap:20px;height:64px;border-bottom:2px solid var(--ink)}
+.gw-months{position:relative;height:64px}
+.gw-months p.mo{position:absolute;bottom:6px;font-family:"Stardos Stencil",serif;font-size:26px;font-weight:700;color:var(--ink);text-align:center}
+.gw-months p.yr{position:absolute;bottom:32px;padding-left:6px;font-family:"Stardos Stencil",serif;font-size:26px;font-weight:700;color:var(--sienna)}
+.gw-body{position:relative}
+.gw-layer{position:absolute;top:0;bottom:0;left:520px;right:0;z-index:2;pointer-events:none}
+.gw-grid,.gw-bands{position:absolute;inset:0}
+.gw-bands>div{position:absolute;top:0;bottom:0}
+.gw-bands .dl{width:4px;margin-left:-2px;background:var(--magenta);bottom:-20px}
+.gw-bands .dl p{position:absolute;bottom:-40px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:24px;font-weight:700;color:var(--magenta)}
+.gw-bands .today{width:3px;margin-left:-1px;background:var(--ink);bottom:-20px}
+.gw-bands .today p{position:absolute;bottom:-40px;right:8px;white-space:nowrap;font-size:24px;font-weight:700;color:var(--ink)}
+.gw-row{position:relative;z-index:1;display:grid;grid-template-columns:500px 1fr;column-gap:20px;align-items:center;height:35px}
+.gw-row.grp{background:var(--paper);border-radius:10px}
+.gw-name{font-size:24px;line-height:1;white-space:nowrap;color:var(--ink);padding-left:44px}
+.gw-row.grp .gw-name{padding-left:12px;font-weight:900}
+.gw-row.done .gw-name{color:#6E6656}
+.gw-row.plan .gw-name{font-weight:500}
+.gw-row.buf .gw-name{padding-left:12px;font-weight:900}
+.gw-track{position:relative;height:100%}
+.gw-track .gl{position:absolute;top:0;bottom:0;width:1px;background:rgba(10,10,10,.16)}
+.gw-track .bd{position:absolute;top:0;bottom:0}
+.gw-track .bd.brk{background:rgba(216,169,59,.30)}
+.gw-track .bd.off{background:rgba(10,10,10,.12)}
+.gw-track .bar{position:absolute;top:8px;height:19px;border-radius:10px}
+.gw-track .bar.done{background:var(--teal)}
+.gw-track .bar.plan{background:var(--ink)}
+.gw-track .bar.grp{top:12px;height:11px;border-radius:6px;background:var(--orange)}
+.gw-track .bar.buf{top:3px;height:29px;border-radius:15px;background:var(--mustard);border:2px solid var(--ink)}
+.gw-track .bar.buf p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--ink)}
+.gw-track .ms{position:absolute;top:8px;width:19px;height:19px;margin-left:-9px;transform:rotate(45deg)}
+.gw-track .ms.done{background:var(--teal)}
+.gw-track .ms.plan{background:var(--ink)}
+.gw.p2 .gw-row{height:58px}
+.gw.p2 .gw-track .bar{top:17px;height:24px;border-radius:12px}
+.gw.p2 .gw-track .bar.grp{top:22px;height:14px}
+.gw.p2 .gw-track .bar.buf{top:10px;height:38px;border-radius:19px}
+.gw-legend{display:flex;gap:40px;margin:52px 0 0}
+.gw-legend .lg{display:flex;align-items:center;gap:12px}
+.gw-legend p{font-size:24px;color:var(--ink)}
+.gw-legend .sw{display:inline-block;width:44px;height:20px;border-radius:10px}
+.gw-legend .sw.plan{background:var(--ink)}
+.gw-legend .sw.done{background:var(--teal)}
+.gw-legend .sw.brk{border-radius:3px;background:rgba(216,169,59,.45)}
+.gw-legend .sw.off{border-radius:3px;background:rgba(10,10,10,.18)}
+.gw-legend .sw.dl{width:4px;height:28px;border-radius:0;background:var(--magenta)}
+.gw-foot{margin:14px 0 0;font-size:24px;color:var(--muted);line-height:1.5;max-width:1500px}
+
+/* ===== 人力分配 ===== */
+.slide.staff{display:flex;flex-direction:column}
+.sc-pill{align-self:flex-start;display:inline-block;margin:0 0 24px;padding:8px 26px;border-radius:999px;background:var(--ink);color:var(--bone);font-family:var(--chrome);font-size:24px;font-weight:800}
+.slide.staff .cards{flex:1;min-height:0}
+.sc{background:var(--paper);border:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.sc-head{padding:20px 24px 18px;background:var(--ink);color:var(--bone)}
+.sc-tag{display:inline-block;margin:0 0 8px;padding:2px 14px;border-radius:999px;background:var(--bone);color:var(--ink);font-family:var(--chrome);font-size:22px;font-weight:800}
+.sc-name{font-family:var(--cjkd);font-size:40px;font-weight:900;line-height:1.25;color:inherit}
+.sc-name.two{font-size:34px}
+.sc-role{margin:4px 0 0;font-size:24px;font-weight:700;color:inherit;opacity:.85}
+.sc-body{padding:18px 24px 22px;flex:1;display:flex;flex-direction:column}
+.sc-h{display:flex;align-items:baseline;gap:8px}
+.sc-u{font-size:24px;color:var(--muted)}
+.sc-n{font-family:"Stardos Stencil",var(--cjkd);font-size:72px;font-weight:700;line-height:1;color:var(--ink)}
+.sc-meter{height:12px;border-radius:6px;background:rgba(10,10,10,.12);margin:10px 0 18px}
+.sc-meter div{height:100%;border-radius:6px;background:var(--ink)}
+.sc-meter.none{background:transparent;height:0;border-top:3px dashed var(--hair);margin:16px 0 22px}
+.sc ul{padding-left:28px}
+.sc li{font-size:24px;line-height:1.5;color:var(--ink);margin:0 0 8px}
+.sc-rule{display:flex;align-items:center;gap:8px;margin:28px 0 0}
+.sc-rl{margin:0 24px 0 0;font-family:var(--chrome);font-size:28px;font-weight:800;white-space:nowrap}
+.chev{flex:1;height:68px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--ink);background:var(--mustard);clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,28px 50%)}
+.chev:first-of-type{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%)}
+.chev:nth-of-type(2){background:var(--orange)}
+.chev:nth-of-type(3){background:var(--teal);color:var(--bone)}
+.chev:nth-of-type(4){background:var(--ink);color:var(--bone)}
+
+/* ===== 進場動畫 ===== */
+.slide.active>*:not(.chrome-top):not(.chrome-foot):not(aside){animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.slide.active>*:nth-child(3){animation-delay:.05s}
+.slide.active>*:nth-child(4){animation-delay:.12s}
+.slide.active>*:nth-child(5){animation-delay:.19s}
+.slide.active>*:nth-child(n+6){animation-delay:.26s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+html.export .slide.active>*{animation:none!important}
+html.export .slide{transition:none!important}
+html.export .deck-viewport,html.export body{background:var(--bone)}
+.slide{transition:opacity .35s ease,visibility .35s}
+aside{display:none}
+@media (prefers-reduced-motion: reduce){.slide.active>*{animation:none!important}}
+
+/* 進度條（舞台外） */
+.deck-progress{position:fixed;left:0;top:0;height:4px;background:var(--orange);z-index:1000;transition:width .3s}
+html.export .deck-progress{display:none}
+
+/* ===== 填滿版面（12/17 第二輪） ===== */
+.slide.std{display:flex;flex-direction:column}
+.slide.std>*{flex:none}
+.slide.std>.cards,.slide.std>.rows,.slide.std>.ev,.slide.std>.kpis{flex:1 1 auto;min-height:0}
+.rows>.row,.ev>.ev-row{flex:1}
+.card{display:flex;flex-direction:column}
+.card>.tag+h3{margin-top:auto}
+.card:not(:has(.tag)){justify-content:flex-start;padding-top:44px}
+.cards.c2 .card h3{font-size:48px}
+.cards.c2 .card p{font-size:32px}
+.cards>.sys{display:flex;flex-direction:column}
+.sys ul{font-size:31px;line-height:1.85}
+.row h3{font-size:42px}
+.row p{font-size:30px}
+.ev-row h3{font-size:34px}
+.ev-row .w{font-size:30px}
+.ev-row .d{font-size:38px}
+.kpis>.kpi{display:flex;flex-direction:column;justify-content:center}
+.kpis .kpi .kv{font-size:72px}
+.tbl.tight th{font-size:30px;padding:20px 28px}
+.tbl.tight td{font-size:30px;padding:24px 28px}
+.tbl.riv td{padding:15px 16px}
+#s-econ3>.flow{flex:1 1 auto}
+#s-econ3>.cards{flex:none}
+#s-econ3 .step{display:flex;flex-direction:column;justify-content:center}
+#s-econ3 .step .t{font-size:64px}
+#s-econ3 .step .s{font-size:30px}
+#s-update .step .t{font-size:34px}
+/* 開門見山 */
+.pain{font-size:33px;margin-bottom:24px}
+.hook{font-size:84px;margin-bottom:56px}
+.scene{padding:26px 30px 32px}
+.scene .n{font-size:128px}
+.scene .s{font-size:31px}
+.keys{margin-top:52px}
+.keys .key{font-size:29px;padding:14px 30px}
+/* 目錄 */
+.slide#s-toc{display:flex;flex-direction:column}
+.slide#s-toc .toc{flex:1;min-height:0}
+.toc-item .toc-num{font-size:100px;width:140px}
+.toc-item h3{font-size:46px}
+.toc-item .toc-sub{font-size:25px}
+/* 甘特圖收緊 */
+.slide.gt{padding-top:120px;padding-bottom:84px}
+.slide.gt .title{font-size:58px;margin-bottom:14px}
+.gw.p1 .gw-row{height:33px}
+.gw.p1 .gw-track .bar{top:7px}
+.gw.p1 .gw-track .bar.grp{top:11px}
+.gw.p1 .gw-track .ms{top:7px}
+.gw-legend{margin-top:46px}
+.gw-foot{margin-top:8px}
+.card>.tag{align-self:flex-start}
+.cards.tall .card h3{font-size:52px}
+.cards.tall .card p{font-size:30px}
+#s-summary .sys ul{font-size:34px}
+#s-visitor .card h3{font-size:50px}
+#s-visitor .card p{font-size:32px}
+.slide.gt{padding-top:112px}
+.slide.gt .title{font-size:54px;margin-bottom:10px}
+.gw.p1 .gw-row{height:31px}
+.gw.p1 .gw-track .bar{top:6px}
+.gw.p1 .gw-track .bar.grp{top:10px}
+.gw.p1 .gw-track .ms{top:6px}
+.gw.p2 .gw-row{height:54px}
+.gw.p2 .gw-track .bar{top:15px}
+.gw.p2 .gw-track .bar.grp{top:20px}
+.gw.p2 .gw-track .bar.buf{top:8px}
+.gw-legend{margin-top:66px}
+.gw.p1 .gw-row{height:33px}
+.gw.p1 .gw-track .bar{top:7px}
+.gw.p1 .gw-track .bar.grp{top:11px}
+.gw.p1 .gw-track .ms{top:7px}
+.gw.p2 .gw-row{height:58px}
+.gw.p2 .gw-track .bar{top:17px}
+.gw.p2 .gw-track .bar.grp{top:22px}
+.gw.p2 .gw-track .bar.buf{top:10px}
+.slide.gt .title{font-size:58px}
+#s-econ1 .tbl.xs td{padding:11px 22px}
+/* 封面年份色塊（12/17 22:05） */
+.cv-c1 .lab{font-family:var(--body);font-weight:900;font-size:34px;letter-spacing:0;left:36px;top:30px}
+.cv-c1 .big{font-size:250px;right:34px;bottom:-14px;letter-spacing:-.02em}
+.cv-c2 .n,.cv-c3 .n{font-size:110px;top:18px;letter-spacing:-.02em}
+.cv-c2 .l,.cv-c3 .l{font-family:var(--body);font-weight:900;font-size:28px;letter-spacing:0;bottom:24px}
+
+</style>
+</head>
+<body>
+<div class="deck-progress"></div>
+<div class="deck-viewport"><div class="deck-stage">
+<section class="slide cover" id="s-cover" data-i="1">
+<div class="cv-chrome"><span>SA&amp;D · Final Report</span><span>Hualien · 2026.12</span></div><p class="cv-pill">畢業專題　SA&amp;D 期末報告</p><h1 class="cv-t1">光復糖廠</h1><p class="cv-t2">歲月熬成的甜</p><p class="cv-sub">光復糖廠 VR 智慧互動導覽系統</p><div class="cv-card cv-c1"><div class="lab">大和工場設立</div><div class="big">1921</div></div><div class="cv-card cv-c2"><div class="n">2002</div><div class="l">停止製糖</div></div><div class="cv-card cv-c3"><div class="n">2026</div><div class="l">VR 導覽企劃</div></div><div class="cv-team"><div><small>411335059</small>李晨維</div><div><small>411335083</small>孔祥諾</div><div><small>411335042</small>吳哲向</div><div><small>411335076</small>黃敏軒</div><div><small>411335063</small>施亮鈞</div></div>
+
+</section>
+<section class="slide dark" id="s-toc" data-i="2">
+<p class="eyebrow">CONTENTS</p>
+<h2 class="title">目錄</h2>
+<div class="toc">
+<div class="toc-item"><p class="toc-num">01</p><div><h3>緒論</h3><p class="toc-sub">專題概述・背景・動機・目的・現有產品比較</p></div></div>
+<div class="toc-item"><p class="toc-num">02</p><div><h3>系統功能與特色</h3><p class="toc-sub">系統功能・系統範圍・系統特色</p></div></div>
+<div class="toc-item"><p class="toc-num">03</p><div><h3>經濟可行性</h3><p class="toc-sub">成本・效益・五年成本效益分析</p></div></div>
+<div class="toc-item"><p class="toc-num">04</p><div><h3>時程可行性</h3><p class="toc-sub">時程規劃・人力分配</p></div></div>
+<div class="toc-item"><p class="toc-num">05</p><div><h3>技術可行性</h3><p class="toc-sub">系統架構・目前進度・技術選用</p></div></div>
+<div class="toc-item"><p class="toc-num">06</p><div><h3>作業可行性</h3><p class="toc-sub">使用方式・內容更新・異常處理・維運</p></div></div>
+<div class="toc-item"><p class="toc-num">07</p><div><h3>系統分析與設計</h3><p class="toc-sub">使用案例圖・活動圖・資料流程圖・線框圖</p></div></div>
+<div class="toc-item"><p class="toc-num">08</p><div><h3>結論</h3><p class="toc-sub">做到哪、還缺什麼</p></div></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">02 / 39</span></div>
+</section>
+<section class="slide ov" id="s-overview" data-i="3">
+<p class="eyebrow">01　緒論｜專題概述</p>
+<p class="pain">機器停了二十多年，廠房還在，當年的故事卻越來越少人說得出來。</p>
+<h2 class="hook">我們把光復糖廠搬進 VR，<br>讓你直接問<b>當年的人</b>。</h2>
+<div class="story">
+<div class="f-orange scene"><p class="n">01</p><p class="s">戴上頭顯，眼前是當年的製糖工場</p></div>
+<div class="f-teal scene"><p class="n">02</p><p class="s">看到一台大機器，指著它問：「這是做什麼的？」</p></div>
+<div class="f-mustard scene"><p class="n">03</p><p class="s">旁邊的工人轉過頭，用那個年代的身分跟你解釋</p></div>
+<div class="f-magenta scene"><p class="n">04</p><p class="s">有詞聽不懂，陪同 AI 在旁邊小聲幫你補充</p></div>
+</div>
+<div class="keys">
+<p class="key">依年代重現，自由切換</p>
+<p class="key">NPC 和陪同 AI 回答問題</p>
+<p class="key">回答以確認過的史料為準</p>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">03 / 39</span></div>
+</section>
+<section class="slide std" id="s-background" data-i="4">
+<p class="eyebrow">01　緒論</p>
+<h2 class="title">專題背景</h2>
+<div class="rows">
+<div class="row"><h3>百年糖廠</h3><p>1921 年設立的大和工場，2002 年停止製糖，2009 年全區登錄為文化景觀。</p></div>
+<div class="row"><h3>天災重創觀光</h3><p>0403 地震、馬太鞍溪堰塞湖接連發生。2025 年約 92 萬人次、全縣第二，2026 年 1–4 月只剩約 20 萬人次，退到第六。</p></div>
+<div class="row"><h3>體驗停在表面</h3><p>很多遊客吃冰、拍照，待半小時左右就離開。</p></div>
+<div class="row"><h3>歷史很難串起來</h3><p>宿舍、工場、老機具都還在，但沒人帶的話，很難連到背後一百年的故事。</p></div>
+</div>
+<p class="note">資料：花蓮縣文化局（2014）、交通部觀光署觀光統計資料庫。</p>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">04 / 39</span></div>
+</section>
+<section class="slide std" id="s-motivation" data-i="5">
+<p class="eyebrow">01　緒論</p>
+<h2 class="title">專題動機</h2>
+<div class="cards c3 tall">
+<div class="f-orange card"><p class="tag">我們看到的</p><h3>不知道<br>該怎麼逛</h3><p class="push">廠區很大，建築一棟接一棟，看完還是想像不出當年製糖的樣子。</p></div>
+<div class="f-teal card"><p class="tag">我們想做的</p><h3>讓參觀像<br>玩遊戲一樣</h3><p class="push">沿路有會社工、蔗農、糖廠職員分享經歷，看不懂還能直接問 AI。</p></div>
+<div class="card dark"><p class="tag">我們的心意</p><h3>為重建中的<br>光復盡一點力</h3><p class="push">我們在花蓮念書，也想讓暫時來不了的人，先「逛」一次糖廠。</p></div>
+</div>
+<p class="note">糖廠的問題可能不只是人變少，而是<b>人來了也很難帶走什麼</b>。</p>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">05 / 39</span></div>
+</section>
+<section class="slide std" id="s-purpose" data-i="6">
+<p class="eyebrow">01　緒論</p>
+<h2 class="title">專題目的</h2>
+<div class="cards c6 compact">
+<div class="f-orange card"><p class="tag">目的一</p><h3>歷史場景重現</h3><p>用 3D 重現不同年代的建築、設備和環境</p></div>
+<div class="f-teal card"><p class="tag">目的二</p><h3>呈現歷史演變</h3><p>從早期發展、停止製糖到轉型觀光，一路看下來</p></div>
+<div class="f-mustard card"><p class="tag">目的三</p><h3>增加互動體驗</h3><p>透過 NPC 對話，聽各時期的人講當時的事</p></div>
+<div class="f-sienna card w3"><p class="tag">目的四</p><h3>認識製糖過程</h3><p>在虛擬場景裡看製糖設備和生產流程</p></div>
+<div class="card w3 dark"><p class="tag">目的五</p><h3>保存地方記憶</h3><p>用數位方式，把糖廠的產業歷史留下來</p></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">06 / 39</span></div>
+</section>
+<section class="slide std" id="s-rivals" data-i="7">
+<p class="eyebrow">01　緒論</p>
+<h2 class="title">現有產品比較</h2>
+<table class="tbl cmp riv">
+<tr><th>產品（推出單位）</th><th>介面</th><th class="c">重現過去場景</th><th class="c">自由提問</th><th class="c">多個對話角色</th><th class="c">切換年代</th></tr>
+<tr><td class="k">現場導覽（花蓮觀光糖廠）</td><td>現場導覽人員</td><td class="c">—</td><td class="c"><span class="pill part">部分</span></td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">有事問姑婆（國立臺灣博物館）</td><td>大型觸控互動裝置</td><td class="c">—</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">搗灰（國立自然科學博物館）</td><td>AI 輪型機器人</td><td class="c">—</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">Dainy（ARTOGO）</td><td>手機瀏覽器</td><td class="c">—</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">《1895臺北危城》（國立臺灣歷史博物館）</td><td>VR 頭戴裝置</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">《清明上河圖》VR（國立故宮博物院、HTC）</td><td>VR 頭戴裝置</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="k">Discovery Tour（Ubisoft）</td><td>電玩遊戲</td><td class="c yes"><span class="pill yes">✓</span></td><td class="c">—</td><td class="c">—</td><td class="c">—</td></tr>
+<tr><td class="hl">本專題（規劃中）</td><td class="hl">VR 頭戴裝置</td><td class="c yes hl"><span class="pill yes">✓</span></td><td class="c yes hl"><span class="pill yes">✓</span></td><td class="c yes hl"><span class="pill yes">✓</span></td><td class="c yes hl"><span class="pill yes">✓</span></td></tr>
+</table>
+<p class="note">✓ 具備；— 不具備或公開資料未提及；部分：只能向現場導覽人員提問。與報告表 2-1 相同，2026 年 12 月 17 日整理。</p>
+<div class="chrome-top"><nav class="chnav"><a class="on" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">07 / 39</span></div>
+</section>
+<section class="slide dark divider" id="s-div02" data-i="8">
+<p class="div-num">02</p>
+<h2 class="div-title">系統功能與特色</h2>
+<p class="div-sub">系統功能・系統範圍・系統特色</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="on" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">08 / 39</span></div>
+</section>
+<section class="slide std" id="s-functions" data-i="9">
+<p class="eyebrow">02　系統功能與特色</p>
+<h2 class="title">系統功能</h2>
+<div class="cards c3 compact">
+<div class="f-orange card"><p class="tag">UC01</p><h3>自由探索場景</h3><p>不用照順序，想看哪裡就走過去</p></div>
+<div class="f-teal card"><p class="tag">UC02</p><h3>與 NPC 對話</h3><p>跟場景裡的人物聊，聽他們怎麼說</p></div>
+<div class="f-mustard card"><p class="tag">UC03</p><h3>詢問陪同 AI</h3><p>聽不懂的地方，請它補充說明</p></div>
+<div class="f-sienna card"><p class="tag">UC04</p><h3>選取展品看介紹</h3><p>點一下機器或物件，介紹就出來</p></div>
+<div class="f-magenta card"><p class="tag">UC05</p><h3>查閱名詞庫</h3><p>糖業專有名詞，看不懂隨時查</p></div>
+<div class="f-blue card"><p class="tag">UC06</p><h3>切換年代</h3><p>跟陪同 AI 說，或從腕部選單選</p></div>
+</div>
+<p class="note">營運與維護人員另有 6 項：UC07 執行系統營運操作、UC08 查詢系統運作狀態、UC09–UC12 維護場景、知識、設定與版本。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="on" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">09 / 39</span></div>
+</section>
+<section class="slide std" id="s-scope1" data-i="10">
+<p class="eyebrow">02　系統功能與特色</p>
+<h2 class="title">系統範圍（一）：三大子系統</h2>
+<p class="lead">服務對象：參觀者・營運團隊・技術維護團隊</p>
+<div class="cards c3">
+<div class="sys"><div class="f-black sys-head"><h3>參觀互動與呈現</h3><p class="sub">1.0｜4 個程序</p></div>
+<ul><li>參觀操作處理</li><li>場景與狀態處理</li><li>導覽服務協調</li><li>場景與結果呈現</li></ul></div>
+<div class="sys core"><div class="f-orange sys-head"><h3>導覽服務處理</h3><p class="sub">2.0｜5 個程序・核心</p></div>
+<ul><li>互動輸入處理</li><li>導覽核心處理</li><li>資訊與脈絡支援</li><li>回應輸出處理</li><li>共通服務管理</li></ul></div>
+<div class="sys"><div class="f-teal sys-head"><h3>系統管理與維護</h3><p class="sub">3.0｜3 個程序</p></div>
+<ul><li>系統營運管理</li><li>系統維護管理</li><li>管理作業紀錄處理</li></ul></div>
+</div>
+<p class="note">資料儲存：D1 場景與展示資料・D2 導覽知識資料・D3 參觀與互動狀態・D4 系統設定資料・D5 系統運作與維護紀錄</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="on" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">10 / 39</span></div>
+</section>
+<section class="slide std" id="s-scope2" data-i="11">
+<p class="eyebrow">02　系統功能與特色</p>
+<h2 class="title">系統範圍（二）：外部介面與系統邊界</h2>
+<p class="lead">系統跟外部怎麼分，以及這次不做的部分</p>
+<div class="cards c3">
+<div class="sys"><div class="f-black sys-head"><h3>外部實體</h3></div>
+<ul><li>E1 參觀者</li><li>E2 營運團隊</li><li>E3 技術維護團隊</li><li>E4 外部服務提供商（設定允許時才用）</li></ul></div>
+<div class="sys core"><div class="f-orange sys-head"><h3>不在本次範圍</h3></div>
+<ul><li>完整圖形化管理平台</li><li>即時負載監測與動態調度</li><li>正式場館營運驗收</li></ul></div>
+<div class="sys"><div class="f-teal sys-head"><h3>限制與假設</h3></div>
+<ul><li>史料由館方提供或審核</li><li>AI 生成內容不當正式史料</li><li>不要求眼球、裸手追蹤</li><li>語音辨識與合成暫採本地</li></ul></div>
+</div>
+<p class="note">VR 頭戴裝置只是操作介面；NPC、陪同 AI、語言模型、語音和知識庫都在系統裡面。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="on" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">11 / 39</span></div>
+</section>
+<section class="slide std" id="s-features" data-i="12">
+<p class="eyebrow">02　系統功能與特色</p>
+<h2 class="title">系統特色</h2>
+<div class="cards c2">
+<div class="f-orange card"><h3>指著問也聽得懂</h3><p>系統知道你正在看哪件展品，問「這是做什麼的」不必說出全名。</p></div>
+<div class="f-teal card dark"><h3>NPC 不會出戲</h3><p>角色只說自己那個年代、那個身分會知道的事，不知道就老實說，或請你去問別人。</p></div>
+<div class="f-mustard card dark"><h3>回答有出處</h3><p>每筆史料都記著來源，AI 自己生出來的內容，不會被當成史實。</p></div>
+<div class="card"><h3>AI 出狀況也能逛</h3><p>語音或 AI 暫時不能用時，場景、展品介紹和字幕照常運作。</p></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="on" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">12 / 39</span></div>
+</section>
+<section class="slide dark divider c-mag" id="s-div03" data-i="13">
+<p class="div-num">03</p>
+<h2 class="div-title">經濟可行性</h2>
+<p class="div-sub">一次性成本・持續性成本・效益・五年成本效益分析</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="on" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">13 / 39</span></div>
+</section>
+<section class="slide dense std" id="s-econ1" data-i="14">
+<p class="eyebrow">03　經濟可行性</p>
+<h2 class="title">一次性成本：約 368.6 萬元</h2>
+<table class="tbl xs">
+<tr><th>項目</th><th class="c">數量</th><th class="r">單價（元）</th><th class="r">小計（元）</th></tr>
+<tr><td class="hl">系統開發合約（含稅、含首年保固）</td><td class="c hl">1 式</td><td class="r hl"></td><td class="r hl">3,500,000</td></tr>
+<tr><td class="k">VR 頭戴裝置</td><td class="c">4 台</td><td class="r">13,000</td><td class="r">52,000</td></tr>
+<tr><td class="k">衛生耗材與清潔設備</td><td class="c">1 式</td><td class="r"></td><td class="r">6,000</td></tr>
+<tr><td class="k">充電設備</td><td class="c">1 式</td><td class="r"></td><td class="r">6,000</td></tr>
+<tr><td class="k">本地推論主機</td><td class="c">1 台</td><td class="r"></td><td class="r">60,000</td></tr>
+<tr><td class="k">網路設備</td><td class="c">1 式</td><td class="r"></td><td class="r">5,000</td></tr>
+<tr><td class="k">管理電腦</td><td class="c">1 台</td><td class="r"></td><td class="r">20,000</td></tr>
+<tr><td class="k">體驗空間安全設施</td><td class="c">1 式</td><td class="r"></td><td class="r">20,000</td></tr>
+<tr><td class="k">設備準備金（設備小計 10%）</td><td class="c">—</td><td class="r"></td><td class="r">16,900</td></tr>
+<tr class="tot"><td>合計</td><td></td><td></td><td class="r">3,685,900</td></tr>
+</table>
+<p class="note">開發合約是用工作分解估出 <b>435 人日</b>，再加非人力成本、保固、準備金和毛利反推。以上都是情境假設，不是實際報價。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="on" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">14 / 39</span></div>
+</section>
+<section class="slide dense std" id="s-econ2" data-i="15">
+<p class="eyebrow">03　經濟可行性</p>
+<h2 class="title">持續性成本：第二年起每年約 139.7 萬</h2>
+<p class="lead">以 3 台同時運作估算</p>
+<div class="split">
+<table class="tbl xs">
+<tr><th>項目</th><th class="r">每年（元）</th><th>項目</th><th class="r">每年（元）</th></tr>
+<tr><td class="k">現場人員</td><td class="r">720,000</td><td class="k">設備汰換預算</td><td class="r">50,000</td></tr>
+<tr><td class="k">行政</td><td class="r">60,000</td><td class="k">軟體授權</td><td class="r">24,000</td></tr>
+<tr><td class="k">電力</td><td class="r">36,000</td><td class="k">內容更新</td><td class="r">36,000</td></tr>
+<tr><td class="k">網路</td><td class="r">18,000</td><td class="k">保險</td><td class="r">20,000</td></tr>
+<tr><td class="k">清潔</td><td class="r">24,000</td><td class="k">空間</td><td class="r">60,000</td></tr>
+<tr><td class="k">設備維修</td><td class="r">20,000</td><td></td><td></td></tr>
+<tr class="tot"><td>固定基礎成本小計</td><td></td><td></td><td class="r">1,068,000</td></tr>
+</table>
+<div class="kstack">
+<div class="f-paper kpi"><p class="kl">維護合約（第二年起）</p><p class="kv">20.2 萬</p><p class="ks">202,125 元，含稅</p></div>
+<div class="f-mustard kpi"><p class="kl">第一年合計</p><p class="kv">117.5 萬</p><p class="ks">首年保固含在合約裡</p></div>
+<div class="kpi dark"><p class="kl">第二年起每年</p><p class="kv">139.7 萬</p><p class="ks">含維護合約與 10% 準備金</p></div>
+</div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="on" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">15 / 39</span></div>
+</section>
+<section class="slide std" id="s-econ3" data-i="16">
+<p class="eyebrow">03　經濟可行性</p>
+<h2 class="title">效益：一年約 252.6 萬</h2>
+<div class="flow">
+<div class="step start"><p class="t">30 萬人次</p><p class="s">園區一年的遊客（規劃基準）</p></div>
+<div class="arrow"></div>
+<div class="f-mustard step"><p class="t">3%</p><p class="s">願意付費體驗</p></div>
+<div class="arrow"></div>
+<div class="f-teal step"><p class="t">9,000 人次</p><p class="s">一年體驗人次，設備使用率 62.5%</p></div>
+<div class="arrow"></div>
+<div class="step end"><p class="t">252.6 萬</p><p class="s">票價 300 元，扣稅和耗材後</p></div>
+</div>
+<div class="cards c3 mt">
+<div class="f-paper card"><h3>保存糖業記憶</h3><p>把糖廠的故事用互動的方式留下來</p></div>
+<div class="f-paper card"><h3>遊客待得更久</h3><p>不再只是吃冰、拍照就離開</p></div>
+<div class="f-paper card"><h3>沒來過也能先逛</h3><p>讓還沒到花蓮的人先認識糖廠</p></div>
+</div>
+<p class="note">園區目前免費參觀，VR 收費是新增服務的假設；下面三格是無形效益，不算進金額。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="on" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">16 / 39</span></div>
+</section>
+<section class="slide dense std" id="s-econ4" data-i="17">
+<p class="eyebrow">03　經濟可行性</p>
+<h2 class="title">五年成本效益分析</h2>
+<p class="lead">單位：萬元　折現率 5%</p>
+<table class="tbl cmp xs">
+<tr><th>項目</th><th class="c">第 0 年</th><th class="c">第 1 年</th><th class="c">第 2 年</th><th class="c">第 3 年</th><th class="c">第 4 年</th><th class="c">第 5 年</th></tr>
+<tr><td class="k">成本</td><td class="c">368.6</td><td class="c">117.5</td><td class="c">139.7</td><td class="c">139.7</td><td class="c">139.7</td><td class="c">139.7</td></tr>
+<tr><td class="k">效益</td><td class="c">0</td><td class="c">252.6</td><td class="c">252.6</td><td class="c">252.6</td><td class="c">252.6</td><td class="c">252.6</td></tr>
+<tr><td class="k">淨效益</td><td class="c">−368.6</td><td class="c">135.2</td><td class="c">112.9</td><td class="c">112.9</td><td class="c">112.9</td><td class="c">112.9</td></tr>
+<tr><td class="hl">累計折現淨效益</td><td class="c">−368.6</td><td class="c">−239.9</td><td class="c">−137.4</td><td class="c">−39.9</td><td class="c hl">53.0</td><td class="c hl">141.5</td></tr>
+</table>
+<div class="kpis mt">
+<div class="f-teal kpi"><p class="kl">五年淨現值</p><p class="kv">+141.5 萬</p><p class="ks">折現率 5%</p></div>
+<div class="f-mustard kpi"><p class="kl">累計折現轉正</p><p class="kv">第 4 年</p><p class="ks">第 3 年還是 −39.9 萬</p></div>
+<div class="f-orange kpi"><p class="kl">損益兩平</p><p class="kv">7,836 人次</p><p class="ks">每年付費，約每營業日 26 人</p></div>
+<div class="kpi dark"><p class="kl">付費只有 2.5%</p><p class="kv">−40.8 萬</p><p class="ks">300 元付費意願還沒調查</p></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="on" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">17 / 39</span></div>
+</section>
+<section class="slide dark divider c-mus" id="s-div04" data-i="18">
+<p class="div-num">04</p>
+<h2 class="div-title">時程可行性</h2>
+<p class="div-sub">時程規劃・人力分配</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="on" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">18 / 39</span></div>
+</section>
+<section class="slide gt" id="s-schedule" data-i="19">
+<p class="eyebrow">04　時程可行性</p>
+<h2 class="title">時程規劃（一）規劃、分析與設計</h2>
+<div class="gw p1">
+<div class="gw-head"><p class="gw-lab"></p><div class="gw-months"><p class="mo" style="left:0.000%;width:12.397%">9</p><p class="yr" style="left:0.000%">2026</p><p class="mo" style="left:12.397%;width:12.810%">10</p><p class="mo" style="left:25.207%;width:12.397%">11</p><p class="mo" style="left:37.603%;width:12.810%">12</p><p class="mo" style="left:50.413%;width:12.810%">1</p><p class="yr" style="left:50.413%">2027</p><p class="mo" style="left:63.223%;width:11.570%">2</p><p class="mo" style="left:74.793%;width:12.810%">3</p><p class="mo" style="left:87.603%;width:12.397%">4</p></div></div>
+<div class="gw-body">
+<div class="gw-layer"><div class="gw-grid"></div><div class="gw-bands"><div class="dl" style="left:79.339%"><p>3/12 第一次口試＊</p></div><div class="today" style="left:44.215%"><p>今天</p></div></div></div>
+<div class="gw-row grp"><p class="gw-name">1 專案規劃</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar grp" style="left:14.050%;width:33.884%"></div></div></div><div class="gw-row done"><p class="gw-name">1.1 確定題目與專案目標</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:14.050%;width:4.959%"></div></div></div><div class="gw-row done"><p class="gw-name">1.2 可行性分析</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:42.149%;width:1.240%"></div></div></div><div class="gw-row plan"><p class="gw-name">1.3 擬定時程與分工</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:44.215%;width:3.719%"></div></div></div><div class="gw-row grp"><p class="gw-name">2 專案分析</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar grp" style="left:18.595%;width:46.694%"></div></div></div><div class="gw-row done"><p class="gw-name">2.1 組內設計討論（需求分析）</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:18.595%;width:6.612%"></div></div></div><div class="gw-row done"><p class="gw-name">2.2 互動功能需求提出指南</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="ms done" style="left:38.843%"></div></div></div><div class="gw-row done"><p class="gw-name">2.3 環境圖、DFD、使用案例、活動圖</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:40.083%;width:3.306%"></div></div></div><div class="gw-row plan"><p class="gw-name">2.4 補完文獻與現有產品分析</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:51.653%;width:7.851%"></div></div></div><div class="gw-row plan"><p class="gw-name">2.5 光復糖廠實地踏查與館方訪談</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:60.331%;width:4.959%"></div></div></div><div class="gw-row grp"><p class="gw-name">3 專案設計</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar grp" style="left:28.512%;width:48.347%"></div></div></div><div class="gw-row done"><p class="gw-name">3.1 AI 對話、語音與部署原型</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:28.512%;width:13.223%"></div></div></div><div class="gw-row done"><p class="gw-name">3.2 線框圖</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar done" style="left:42.975%;width:1.653%"></div></div></div><div class="gw-row plan"><p class="gw-name">3.3 史料蒐集與知識資料整理</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:51.653%;width:19.421%"></div></div></div><div class="gw-row plan"><p class="gw-name">3.4 NPC 角色設定與對話腳本</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:57.438%;width:16.529%"></div></div></div><div class="gw-row plan"><p class="gw-name">3.5 場景與視覺風格設計</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:63.223%;width:13.636%"></div></div></div><div class="gw-row plan"><p class="gw-name">3.6 VR 端與 AI 服務介面規格</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="bar plan" style="left:69.008%;width:7.851%"></div></div></div><div class="gw-row plan"><p class="gw-name">3.7 設計審查</p><div class="gw-track"><div class="gl" style="left:12.397%"></div><div class="gl" style="left:25.207%"></div><div class="gl" style="left:37.603%"></div><div class="gl" style="left:50.413%"></div><div class="gl" style="left:63.223%"></div><div class="gl" style="left:74.793%"></div><div class="gl" style="left:87.603%"></div><div class="bd off" style="left:25.620%;width:2.066%"></div><div class="bd off" style="left:48.760%;width:1.653%"></div><div class="bd off" style="left:88.017%;width:2.066%"></div><div class="bd off" style="left:95.041%;width:2.066%"></div><div class="bd brk" style="left:51.653%;width:20.248%"></div><div class="ms plan" style="left:76.446%"></div></div></div>
+</div></div>
+<div class="gw-legend"><div class="lg"><div class="sw plan"></div><p>預定</p></div><div class="lg"><div class="sw done"></div><p>已完成</p></div><div class="lg"><div class="sw brk"></div><p>寒暑假</p></div><div class="lg"><div class="sw off"></div><p>考試與春假（不排工作）</p></div><div class="lg"><div class="sw dl"></div><p>硬性期限（預估）</p></div></div>
+<p class="gw-foot">＊口試與成果展日期參考往屆時程預估，以系上公告為準；116 學年度的考試週依 115 學年度行事曆推估。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="on" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">19 / 39</span></div>
+</section>
+<section class="slide gt" id="s-schedule2" data-i="20">
+<p class="eyebrow">04　時程可行性</p>
+<h2 class="title">時程規劃（二）實作與交付</h2>
+<div class="gw p2">
+<div class="gw-head"><p class="gw-lab"></p><div class="gw-months"><p class="mo" style="left:0.000%;width:8.493%">1</p><p class="yr" style="left:0.000%">2027</p><p class="mo" style="left:8.493%;width:7.671%">2</p><p class="mo" style="left:16.164%;width:8.493%">3</p><p class="mo" style="left:24.658%;width:8.219%">4</p><p class="mo" style="left:32.877%;width:8.493%">5</p><p class="mo" style="left:41.370%;width:8.219%">6</p><p class="mo" style="left:49.589%;width:8.493%">7</p><p class="mo" style="left:58.082%;width:8.493%">8</p><p class="mo" style="left:66.575%;width:8.219%">9</p><p class="mo" style="left:74.795%;width:8.493%">10</p><p class="mo" style="left:83.288%;width:8.219%">11</p><p class="mo" style="left:91.507%;width:8.493%">12</p></div></div>
+<div class="gw-body">
+<div class="gw-layer"><div class="gw-grid"></div><div class="gw-bands"><div class="dl" style="left:19.178%"><p>3/12 第一次口試＊</p></div><div class="dl" style="left:70.959%"><p>9/17 第二次口試＊</p></div><div class="dl" style="left:96.164%"><p>12/18 成果展＊</p></div></div></div>
+<div class="gw-row grp"><p class="gw-name">4 專案實作</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar grp" style="left:18.082%;width:68.493%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.1 開發準備（VR 環境、頭戴裝置）</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:18.082%;width:3.288%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.2 增量一：場景探索、展品、名詞庫</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:21.918%;width:20.548%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.3 增量二：NPC、陪同 AI、語音接上 VR</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:33.425%;width:28.219%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.4 增量三：跨年代切換與維護功能</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:50.685%;width:14.795%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.5 系統測試與修正</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:66.027%;width:9.041%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.6 實地試用與參觀者訪談</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:75.616%;width:5.205%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.7 成果交付（展示版、文件）</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:81.370%;width:5.205%"></div></div></div><div class="gw-row plan"><p class="gw-name">4.8 口試與成果展準備</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar plan" style="left:14.247%;width:4.932%"></div><div class="bar plan" style="left:67.945%;width:3.014%"></div><div class="bar plan" style="left:92.877%;width:3.288%"></div></div></div><div class="gw-row buf"><p class="gw-name">專案緩衝</p><div class="gw-track"><div class="gl" style="left:8.493%"></div><div class="gl" style="left:16.164%"></div><div class="gl" style="left:24.658%"></div><div class="gl" style="left:32.877%"></div><div class="gl" style="left:41.370%"></div><div class="gl" style="left:49.589%"></div><div class="gl" style="left:58.082%"></div><div class="gl" style="left:66.575%"></div><div class="gl" style="left:74.795%"></div><div class="gl" style="left:83.288%"></div><div class="gl" style="left:91.507%"></div><div class="bd off" style="left:24.932%;width:1.370%"></div><div class="bd off" style="left:29.589%;width:1.370%"></div><div class="bd off" style="left:44.932%;width:1.370%"></div><div class="bd off" style="left:83.288%;width:1.370%"></div><div class="bd off" style="left:98.630%;width:1.370%"></div><div class="bd brk" style="left:0.822%;width:13.425%"></div><div class="bd brk" style="left:46.849%;width:21.096%"></div><div class="bar buf" style="left:87.123%;width:9.041%"><p style="transform:translate(21px, 0)">緩衝</p></div></div></div>
+</div></div>
+<div class="gw-legend"><div class="lg"><div class="sw plan"></div><p>預定</p></div><div class="lg"><div class="sw done"></div><p>已完成</p></div><div class="lg"><div class="sw brk"></div><p>寒暑假</p></div><div class="lg"><div class="sw off"></div><p>考試與春假（不排工作）</p></div><div class="lg"><div class="sw dl"></div><p>硬性期限（預估）</p></div></div>
+<p class="gw-foot">＊口試與成果展日期參考往屆時程預估，以系上公告為準；116 學年度的考試週依 115 學年度行事曆推估。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="on" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">20 / 39</span></div>
+</section>
+<section class="slide gt staff" id="s-staff" data-i="21">
+<p class="eyebrow">04　時程可行性</p>
+<h2 class="title">人力分配</h2>
+<p class="sc-pill">五人五個分工・每人約 300～370 小時（預估）</p>
+<div class="cards c5"><div class="sc">
+<div class="sc-head"><p class="sc-tag">管理</p><p class="sc-name two">李晨維・吳哲向</p><p class="sc-role">專案統籌</p></div>
+<div class="sc-body"><div class="sc-h"><p class="sc-n">全程</p><p class="sc-u">時數另計</p></div><div class="sc-meter none"></div>
+<ul><li>進度追蹤與甘特圖更新</li><li>會議紀錄與待辦追蹤</li><li>組內工作協調與分派</li><li>報告與口試期程控管</li></ul></div></div><div class="sc">
+<div class="f-orange sc-head"><p class="sc-tag">企劃</p><p class="sc-name">吳哲向</p><p class="sc-role">企劃統籌</p></div>
+<div class="sc-body"><div class="sc-h"><p class="sc-u">約</p><p class="sc-n">370</p><p class="sc-u">小時</p></div><div class="sc-meter"><div style="width:100%"></div></div>
+<ul><li>企劃書與報告整合</li><li>文獻與現有產品分析</li><li>史料蒐集與正確性把關</li><li>NPC 角色與對話腳本</li><li>館方聯繫與試用訪談</li></ul></div></div><div class="sc">
+<div class="f-teal sc-head"><p class="sc-tag">設計</p><p class="sc-name">施亮鈞</p><p class="sc-role">場景與體驗設計</p></div>
+<div class="sc-body"><div class="sc-h"><p class="sc-u">約</p><p class="sc-n">330</p><p class="sc-u">小時</p></div><div class="sc-meter"><div style="width:89%"></div></div>
+<ul><li>導覽流程與參觀動線</li><li>互動情境與觸發條件</li><li>NPC 與展品的空間配置</li><li>字幕與腕部選單</li><li>年代選單與切換操作</li></ul></div></div><div class="sc">
+<div class="f-mustard sc-head"><p class="sc-tag">開發</p><p class="sc-name two">李晨維・黃敏軒</p><p class="sc-role">空間設計與場景建置</p></div>
+<div class="sc-body"><div class="sc-h"><p class="sc-u">約</p><p class="sc-n">650</p><p class="sc-u">小時／兩人</p></div><div class="sc-meter"><div style="width:88%"></div></div>
+<ul><li>年代場景、建築與材質</li><li>設備與展品建模</li><li>場景探索與展品互動</li><li>年代轉場與維護畫面</li><li>開發環境與效能測試</li></ul></div></div><div class="sc">
+<div class="f-magenta sc-head"><p class="sc-tag">開發</p><p class="sc-name">孔祥諾</p><p class="sc-role">後端設計與系統整合</p></div>
+<div class="sc-body"><div class="sc-h"><p class="sc-u">約</p><p class="sc-n">300</p><p class="sc-u">小時</p></div><div class="sc-meter"><div style="width:81%"></div></div>
+<ul><li>介面規格與流程協調</li><li>角色回應與對話記憶</li><li>知識服務與認知權限</li><li>語音與本地模型部署</li><li>測試資料與回答品質</li></ul></div></div></div>
+<div class="sc-rule"><p class="sc-rl">分工原則</p>
+<p class="chev">先定 VR 與 AI 介面規格</p><p class="chev">場景與內容依規格並行</p><p class="chev">每個增量結束整合測試</p></div>
+<p class="gw-foot">工時＝甘特圖預定週數 × 每週投入（學期中 6、寒暑假 20 小時），不含已完成部分；整合測試、文件與口試準備全員共同。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="on" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">21 / 39</span></div>
+</section>
+<section class="slide dark divider c-tea" id="s-div05" data-i="22">
+<p class="div-num">05</p>
+<h2 class="div-title">技術可行性</h2>
+<p class="div-sub">系統架構・目前進度・技術選用</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="on" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">22 / 39</span></div>
+</section>
+<section class="slide std" id="s-architecture" data-i="23">
+<p class="eyebrow">05　技術可行性</p>
+<h2 class="title">系統架構與分工</h2>
+<div class="cards c3">
+<div class="sys"><div class="f-black sys-head"><h3>VR 端</h3><p class="sub">場景・操作・回饋</p></div>
+<ul><li>場景與展品呈現</li><li>判斷操作、給回饋</li><li>固定結果的互動自己處理</li><li>正式引擎由場景團隊決定</li></ul></div>
+<div class="sys core"><div class="f-orange sys-head"><h3>AI 服務</h3><p class="sub">A8・A9・記憶管理</p></div>
+<ul><li>A8：自然互動、意圖、角色</li><li>A9：授權知識與問答</li><li>記憶：互動歷史與狀態</li><li>是功能分工，不是三個模型</li></ul></div>
+<div class="sys"><div class="f-teal sys-head"><h3>運算部署</h3><p class="sub">本地為主・雲端為輔</p></div>
+<ul><li>平時由本地服務處理</li><li>遠端資源依需求和權限選用</li><li>正式容量依需求逐步擴充</li></ul></div>
+</div>
+<p class="note">只有<b>自然語言理解和知識問答</b>才交給 AI，其他互動用一般程式處理就好。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="on" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">23 / 39</span></div>
+</section>
+<section class="slide std" id="s-evidence" data-i="24">
+<p class="eyebrow">05　技術可行性</p>
+<h2 class="title">目前做到哪裡</h2>
+<div class="ev">
+<div class="ev-row"><p class="d">11/16</p><h3>語音流程</h3><p class="w">語音辨識、對話、語音合成已經串起來，兩輪對話能接得上</p></div>
+<div class="ev-row"><p class="d">11/27</p><h3>知識問答</h3><p class="w">100 題全部跑完，回答時平均列出 96.5% 的必要證據</p></div>
+<div class="ev-row"><p class="d">11/28</p><h3>對話代理</h3><p class="w">12 個測試案例全部完成，平均 2.2 秒</p></div>
+<div class="ev-row"><p class="d">11/30</p><h3>前後端串接</h3><p class="w">對話代理能把知識問題交給知識代理，5 個 API 都正常回應</p></div>
+<div class="ev-row"><p class="d">12/10</p><h3>顯卡共用</h3><p class="w">兩個容器共用一張 RTX 3080 Ti，各自的顯存上限有效</p></div>
+</div>
+<p class="note">以上都在電腦上測試，還沒接上 VR 實機；問答用的是合成資料，<b>真實史料接下來測</b>。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="on" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">24 / 39</span></div>
+</section>
+<section class="slide std" id="s-techstack" data-i="25">
+<p class="eyebrow">05　技術可行性</p>
+<h2 class="title">技術選用</h2>
+<table class="tbl tight">
+<tr><th>技術</th><th>用在哪裡</th><th>目前狀態</th></tr>
+<tr><td class="k">XR 開發框架（OpenXR 等）</td><td>追蹤、控制器、移動、選取</td><td>正式引擎未定</td></tr>
+<tr><td class="k">Inkling 2 Mini（量化）</td><td>NPC 和陪同 AI 的本地語言模型</td><td>優先候選</td></tr>
+<tr><td class="k">faster-whisper／eSpeak NG</td><td>語音辨識、語音合成</td><td>原型可用，辨識和自然度要再改善</td></tr>
+<tr><td class="k">FastAPI＋Web Console</td><td>文字互動的測試介面</td><td>只是原型，正式框架未定</td></tr>
+<tr><td class="k">Docker＋CUDA MPS</td><td>多個服務共用一張顯卡</td><td>雙容器測試通過</td></tr>
+<tr><td class="k">Session＋一般資料庫</td><td>記住對話和參觀狀態</td><td>規劃中</td></tr>
+</table>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="on" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">25 / 39</span></div>
+</section>
+<section class="slide dark divider" id="s-div06" data-i="26">
+<p class="div-num">06</p>
+<h2 class="div-title">作業可行性</h2>
+<p class="div-sub">使用方式・內容更新・異常處理・維運</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="on" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">26 / 39</span></div>
+</section>
+<section class="slide std" id="s-visitor" data-i="27">
+<p class="eyebrow">06　作業可行性</p>
+<h2 class="title">參觀者怎麼使用</h2>
+<div class="corebox"><p class="tag">核心概念</p><p>自由參觀、沒有關卡：照自己的興趣逛，不用完成任務才能往下走。</p></div>
+<div class="cards c3">
+<div class="f-orange card"><h3>不方便說話</h3><p>保留不用開口的操作方式，看字幕也能懂</p></div>
+<div class="f-teal card"><h3>覺得不舒服</h3><p>工作人員可以馬上停止，協助退出</p></div>
+<div class="card dark"><h3>不想跟 AI 聊</h3><p>沒有關卡，不對話也能逛完整個場景</p></div>
+</div>
+<p class="note">接受度還沒調查；正式導入前，會找代表性的參觀者試用，看操作懂不懂、能不能自己退出。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="on" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">27 / 39</span></div>
+</section>
+<section class="slide std" id="s-update" data-i="28">
+<p class="eyebrow">06　作業可行性</p>
+<h2 class="title">內容怎麼更新</h2>
+<div class="flow">
+<div class="f-paper step"><p class="s">提出需求與資源</p></div>
+<div class="arrow"></div>
+<div class="f-paper step"><p class="s">確認內容與影響範圍</p></div>
+<div class="arrow"></div>
+<div class="f-paper step"><p class="s">設定或技術實裝</p></div>
+<div class="arrow"></div>
+<div class="step"><p class="s">整合測試與驗收</p></div>
+<div class="arrow"></div>
+<div class="step end"><p class="s">版本發布</p></div>
+</div>
+<div class="cards c3 mt">
+<div class="f-teal card"><p class="tag">館方・史料・體驗設計</p><h3>提供內容</h3><p>需求、歷史文件、角色設定和美術資源</p></div>
+<div class="f-orange card"><p class="tag">技術人員</p><h3>實裝與測試</h3><p>轉譯需求、處理資料、實裝、測試和部署</p></div>
+<div class="f-mustard card"><p class="tag">營運人員</p><h3>現場營運</h3><p>操作設備、協助參觀、回報問題</p></div>
+</div>
+<p class="note">不另做完整的圖形化管理平台；修改史實一定要保留來源和審核依據。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="on" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">28 / 39</span></div>
+</section>
+<section class="slide std" id="s-fallback" data-i="29">
+<p class="eyebrow">06　作業可行性</p>
+<h2 class="title">出狀況時怎麼辦</h2>
+<table class="tbl tight">
+<tr><th>情況</th><th>處理方式</th></tr>
+<tr><td class="k">聽錯了、資料不夠</td><td>先問清楚，或老實說明資料有限</td></tr>
+<tr><td class="k">語音合成失敗</td><td>保留文字字幕</td></tr>
+<tr><td class="k">外部推論服務中斷</td><td>本地能處理就改用本地，不行就告知暫時無法使用</td></tr>
+<tr><td class="k">設備故障、參觀者不舒服</td><td>停止使用，協助退出並通報</td></tr>
+<tr><td class="k">場景載入失敗</td><td>留在原本的年代，不記成已造訪</td></tr>
+<tr><td class="k">發現史料有錯</td><td>記錄下來、查來源，修正後重新驗收</td></tr>
+</table>
+<p class="note">目標是<b>單一 AI 功能壞掉，參觀不會整個停擺</b>；這些是設計要求，還沒實測。</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="on" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">29 / 39</span></div>
+</section>
+<section class="slide std" id="s-maintain" data-i="30">
+<p class="eyebrow">06　作業可行性</p>
+<h2 class="title">維運與交接</h2>
+<div class="cards c2">
+<div class="f-orange card"><h3>版本可以退回</h3><p>內容、角色、場景、模型都有版本，發布前先檢查，有問題就回到上一版。</p></div>
+<div class="f-teal card"><h3>照文件就能接手</h3><p>部署文件、資料規格、操作指引和測試紀錄都留著，不必靠特定開發者。</p></div>
+<div class="f-mustard card"><h3>訓練依角色分</h3><p>營運人員學設備啟停和通報，內容人員學更新和驗收，技術人員學部署和復原。</p></div>
+<div class="card dark"><h3>還要跟館方確認</h3><p>現場人力、設備數量、清潔維護和支援窗口，目前都還沒定。</p></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="on" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">30 / 39</span></div>
+</section>
+<section class="slide dark divider c-mag" id="s-div07" data-i="31">
+<p class="div-num">07</p>
+<h2 class="div-title">系統分析與設計</h2>
+<p class="div-sub">使用案例圖・活動圖・資料流程圖・線框圖</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">31 / 39</span></div>
+</section>
+<section class="slide fig" id="s-ucdiagram" data-i="32">
+<h2 class="figtitle"><span class="tag">使用案例圖</span>12 個使用案例</h2>
+<div class="figwrap"><img class="figimg" src="img/ucdiagram.png" alt="使用案例圖：系統 S0 光復糖廠 VR 智慧互動導覽系統；參觀者對應 UC01 至 UC06，營運團隊對應 UC07、UC08，技術維護團隊對應 UC09 至 UC12，外部服務提供商關聯 UC02、UC03" width="2400" height="1710"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">32 / 39</span></div>
+</section>
+<section class="slide fig" id="s-act06" data-i="33">
+<h2 class="figtitle"><span class="tag">活動圖</span>UC06 切換年代</h2>
+<div class="figwrap"><img class="figimg" src="img/act06.png" alt="UC06 切換年代活動圖，泳道：參觀者、系統" width="2700" height="1800"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">33 / 39</span></div>
+</section>
+<section class="slide fig" id="s-dfd00" data-i="34">
+<h2 class="figtitle"><span class="tag">資料流程圖</span>系統環境圖</h2>
+<div class="figwrap"><img class="figimg" src="img/dfd00.png" alt="系統環境圖：系統 S0 與四個外部實體，E1 參觀者、E2 營運團隊、E3 技術維護團隊、E4 外部服務提供商之間的資料流" width="2696" height="1062"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">34 / 39</span></div>
+</section>
+<section class="slide fig" id="s-dfd01" data-i="35">
+<h2 class="figtitle"><span class="tag">資料流程圖</span>Level 0</h2>
+<div class="figwrap"><img class="figimg" src="img/dfd01.png" alt="資料流程圖 Level 0：1.0 參觀互動與呈現、2.0 導覽服務處理、3.0 系統管理與維護三個處理程序，以及 D1 至 D5 五個資料儲存" width="2632" height="1383"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">35 / 39</span></div>
+</section>
+<section class="slide fig" id="s-wf01" data-i="36">
+<h2 class="figtitle"><span class="tag">線框圖</span>參觀者流程總覽</h2>
+<div class="figwrap"><img class="figimg" src="img/wf01.png" alt="線框圖：參觀者流程總覽，從開始畫面、轉場載入、抵達年代到自由探索，再分出陪同 AI 對話、NPC 對話、展品介紹、名詞庫、年代選單，三個換年代入口共用同一套切換服務" width="2356" height="1041"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">36 / 39</span></div>
+</section>
+<section class="slide fig" id="s-wf05" data-i="37">
+<h2 class="figtitle"><span class="tag">線框圖</span>NPC 對話</h2>
+<div class="figwrap"><img class="figimg" src="img/wf05.png" alt="線框圖：NPC 對話畫面，標示 1 角色名牌、2 對話字幕、3 語音狀態" width="2356" height="1343"></div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="on" data-go="31">07<span>系統分析與設計</span></a><a class="" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">37 / 39</span></div>
+</section>
+<section class="slide std" id="s-summary" data-i="38">
+<p class="eyebrow">08　結論</p>
+<h2 class="title">做到哪、還缺什麼</h2>
+<div class="cards c3 tall">
+<div class="sys"><div class="f-teal sys-head"><h3>已經完成</h3></div>
+<ul><li>12 個使用案例與活動圖</li><li>環境圖＋資料流程圖共 16 張</li><li>12 張線框圖</li><li>本地 NPC 文字對話能跑</li></ul></div>
+<div class="sys core"><div class="f-orange sys-head"><h3>還沒驗證</h3></div>
+<ul><li>接上 VR 實機</li><li>語音品質</li><li>真實史料的正確率</li><li>遊客願不願意付費</li></ul></div>
+<div class="sys"><div class="f-black sys-head"><h3>接下來</h3></div>
+<ul><li>串接 VR 場景與年代切換</li><li>補齊史料、請人確認</li><li>到糖廠實地試用、訪談</li></ul></div>
+</div>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="on" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">38 / 39</span></div>
+</section>
+<section class="slide dark divider" id="s-thanks" data-i="39">
+<p class="div-num word">THANK YOU</p>
+<h2 class="div-title">謝謝聆聽</h2>
+<p class="div-sub">歡迎提問</p>
+<div class="chrome-top"><nav class="chnav"><a class="" data-go="1">01<span>緒論</span></a><a class="" data-go="8">02<span>系統功能與特色</span></a><a class="" data-go="13">03<span>經濟可行性</span></a><a class="" data-go="18">04<span>時程可行性</span></a><a class="" data-go="22">05<span>技術可行性</span></a><a class="" data-go="26">06<span>作業可行性</span></a><a class="" data-go="31">07<span>系統分析與設計</span></a><a class="on" data-go="38">08<span>結論</span></a></nav></div><div class="chrome-foot"><span>SA&amp;D Final Report · 2026.12</span><span class="pg">39 / 39</span></div>
+</section>
+</div></div>
+<script>
+(function () {
+  var stage = document.querySelector('.deck-stage');
+  var slides = [].slice.call(document.querySelectorAll('.slide'));
+  var bar = document.querySelector('.deck-progress');
+  var n = slides.length, cur = 0;
+  var params = new URLSearchParams(location.search);
+  var exp = parseInt(params.get('s'), 10);
+  if (exp) document.documentElement.classList.add('export');
+
+  function fit() {
+    if (exp) { stage.style.transform = 'none'; return; }
+    var W = window.innerWidth, H = window.innerHeight;
+    var s = Math.min(W / 1920, H / 1080);
+    stage.style.transform = 'translate(' + (W - 1920 * s) / 2 + 'px,' + (H - 1080 * s) / 2 + 'px) scale(' + s + ')';
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    slides[cur].classList.remove('active');
+    cur = i;
+    slides[cur].classList.add('active');
+    if (bar) bar.style.width = ((cur + 1) / n * 100) + '%';
+    if (!exp) { try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {} }
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(document.documentElement);
+
+  var start = exp || parseInt((location.hash || '').slice(1), 10) || 1;
+  slides[0].classList.remove('active');
+  go(start - 1);
+  if (exp) return;
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(n - 1);
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-go]');
+    if (a) { e.preventDefault(); go(parseInt(a.getAttribute('data-go'), 10) - 1); return; }
+    if (e.clientX < window.innerWidth * 0.3) go(cur - 1); else go(cur + 1);
+  });
+  var tx = null, ty = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? cur + 1 : cur - 1);
+    tx = null;
+  }, { passive: true });
+})();
+
+</script>
+</body>
+</html>
